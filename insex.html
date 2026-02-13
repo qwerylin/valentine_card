@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>С Днём святого Валентина 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd1e8, #ff9acb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', 'Arial', sans-serif;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 45px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(255, 105, 180, 0.45);
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff3f8e;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #ff5fa2;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .heart {
+      font-size: 44px;
+      animation: pulse 1.4s infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    .music-btn {
+      margin-top: 22px;
+      padding: 12px 22px;
+      background: #ff5fa2;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 95, 162, 0.4);
+    }
+
+    .music-btn:hover {
+      background: #ff3f8e;
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .explosion {
+      position: absolute;
+      font-size: 20px;
+      animation: explode 700ms ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes explode {
+      from {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* ВИДЕО */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .video-content {
+      position: relative;
+      width: 90%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      background: black;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 26px;
+      color: white;
+      cursor: pointer;
+      z-index: 11;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>С Днём святого Валентина 💘</h1>
+
+    <p>
+      В этот самый романтичный день в году 💕<br>
+      я хочу сказать, как сильно тебя люблю и<br>
+      свою рыбку «I LOVE U» 💗
+    </p>
+
+    <div class="heart">💞</div>
+
+    <button class="music-btn" onclick="playMusic()">Включить музыку 💕</button>
+  </div>
+
+  <!-- ВСПЛЫВАЮЩЕЕ ВИДЕО -->
+  <div id="videoModal" class="video-modal">
+    <div class="video-content">
+      <span class="close" onclick="closeVideo()">✕</span>
+      <iframe
+        id="ytplayer"
+        width="100%"
+        height="100%"
+        src=""
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <script>
+    // 🎬 ВКЛЮЧАЕМ ВИДЕО
+    function playMusic() {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('ytplayer');
+
+      modal.style.display = 'flex';
+      player.src = "https://www.youtube.com/embed/5EhG-_WckuQ?autoplay=1";
+    }
+
+    function closeVideo() {
+      const modal = document.getElementById('videoModal');
+      const player = document.getElementById('ytplayer');
+
+      modal.style.display = 'none';
+      player.src = "";
+    }
+
+    // 💕 ЛЕТАЮЩИЕ СЕРДЕЧКИ
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.innerText = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createFloatingHeart, 300);
+
+    // 💥 ВЗРЫВ СЕРДЕЧЕК ПРИ КЛИКЕ
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'explosion';
+        heart.innerText = '💖';
+        heart.style.left = e.clientX + 'px';
+        heart.style.top = e.clientY + 'px';
+        heart.style.setProperty('--x', (Math.random() * 200 - 100) + 'px');
+        heart.style.setProperty('--y', (Math.random() * 200 - 100) + 'px');
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 700);
+      }
+    });
+  </script>
+
+</body>
+</html>
